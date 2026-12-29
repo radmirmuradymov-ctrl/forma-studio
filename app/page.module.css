@@ -1,0 +1,74 @@
+.story{height:340svh;background:#e5e2dc}
+.catalog,.fold,.work{padding:clamp(78px,7.5vw,148px) var(--pad)}
+.catalog>div:first-child button{align-self:end;margin-bottom:5px}
+.track{display:flex;align-items:flex-start;gap:2.2vw;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(0px - var(--pad));padding-right:var(--pad)}
+.track button{flex:0 0 55%;scroll-snap-align:start;text-align:left;min-width:0}
+.track button:nth-child(even){flex-basis:38%;margin-top:5vw}
+.track button>div{aspect-ratio:1.55;overflow:hidden}
+.track button:nth-child(even)>div{aspect-ratio:1.27}
+.track img,.plate img,.work img{width:100%;height:100%;object-fit:cover;transition:transform .85s var(--ease)}
+.track img,.plate img{animation:reveal .57s var(--ease)}
+@keyframes reveal{from{clip-path:inset(0 35% 0 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
+.track button:hover img{transform:scale(1.035)}
+.track span{font-size:clamp(30px,2.65vw,54px);letter-spacing:-.04em;margin:14px 0 2px}
+.track span svg{width:26px;height:26px}
+.materials,.work,.fold{display:grid;grid-template-columns:1fr 1fr}
+.materials{background:#efeee9}
+.plate{position:relative;overflow:hidden}
+.plate img{position:absolute;inset:0}
+.selector{padding:clamp(42px,5vw,96px) 6vw;align-self:center}
+.selector h2{margin-bottom:32px;font-size:clamp(42px,4.6vw,82px)}
+.selector>div,.selector label{padding:15px 0;border-top:1px solid #cbc9c2}
+.selector>div>div+div{margin:15px 3px 4px}
+.selector b{font-weight:650}
+.selector span,.selector select{font-size:15px;color:#55514b}
+.selector select{background:transparent;border:none;padding:5px 0;text-align:right;cursor:pointer}
+.selector p{color:#5f5b55;font-size:15px;min-height:3.2em;text-wrap:pretty}
+.selector>button{margin-top:20px}
+.selector button[title]{width:clamp(48px,4.5vw,84px);border-radius:1px}
+.work{gap:7vw;align-items:center}
+.work img{height:clamp(480px,43vw,780px);object-position:50% 55%}
+.work h2,.fold h2{font-size:clamp(40px,4.5vw,82px);margin-bottom:42px}
+.work h2{max-width:9em}
+.step button,.fold summary{display:flex;align-items:center;justify-content:space-between;gap:25px;width:100%;text-align:left;font-size:clamp(19px,1.65vw,29px);letter-spacing:-.033em;padding:22px 0}
+.step{border-top:1px solid var(--line)}
+.step>div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s var(--ease),opacity .35s}
+.step p,.fold p{color:#54514a;max-width:55ch;text-wrap:pretty}
+.step p{overflow:hidden}
+.step p:after{content:'';display:block;height:25px}
+.step button[aria-expanded=true]+div{grid-template-rows:1fr;opacity:1}
+.step svg,.fold svg{transition:transform .28s var(--ease)}
+.step button[aria-expanded=true] svg,.fold details[open] svg{transform:rotate(45deg)}
+.fold{border-top:1px solid var(--line);padding-bottom:10vw}
+.fold details{border-bottom:1px solid var(--line)}
+.fold details:first-child summary{padding-top:6px}.fold summary{padding-right:18px}
+.fold p{margin:0 0 25px;animation:reveal .28s var(--ease)}
+@media(min-width:781px){
+.track{margin-right:0;padding-right:0}
+.track button:nth-child(even){flex-basis:calc(45% - 2.2vw)}
+.track button:nth-child(even)>div{aspect-ratio:1.46}
+.track button:only-child{flex-basis:65%}
+.track span{padding-right:15px}
+.track button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:780px){
+.story{height:270svh}
+.track{gap:15px}
+.track button,.track button:nth-child(even){flex-basis:85%;margin-top:0}
+.track button>div,.track button:nth-child(even)>div{aspect-ratio:1.08}
+.track span{font-size:30px}
+.catalog,.fold,.work{padding:64px var(--pad)}
+.catalog h2{font-size:clamp(29px,9vw,44px)}
+.catalog>div:first-child button{font-size:13px;max-width:113px;text-align:left;margin-bottom:0;gap:4px}
+.materials,.fold,.work{display:block}
+.plate{height:clamp(196px,30svh,340px)}
+.selector{padding:34px var(--pad) 44px}
+.selector h2{margin-bottom:24px;font-size:36px}
+.selector>div,.selector label{padding:12px 0}
+.selector>button{margin-top:12px}
+.work img{margin-top:26px;aspect-ratio:1.38;height:auto}
+.work h2,.fold h2{font-size:36px;margin-bottom:23px}
+.step button,.fold summary{padding:18px 0}
+.fold{padding-bottom:92px}.fold summary{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){.story{height:95svh}}

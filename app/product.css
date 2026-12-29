@@ -1,0 +1,68 @@
+.storyFrame{height:100svh;position:sticky;top:0;overflow:hidden}
+.coverShot{position:absolute;inset:0;transition:opacity .48s var(--ease);pointer-events:none}
+.coverShot img{width:100%;height:100%;object-fit:cover}
+.coverShot.ready{opacity:0}
+.storyText{position:absolute;left:0;bottom:0;padding:12vw var(--pad) max(6vw,114px);width:100%;color:white;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,#161310a3 58%,#161310dc);pointer-events:none}
+.storyText h2{font-size:clamp(48px,4.9vw,86px)}.assemblyCopy{animation:in .35s var(--ease)}.assemblyCopy p{margin-top:10px;font-weight:500;font-size:17px}
+.storyText button{pointer-events:auto;color:#222;background:var(--paper)}.storyText button:hover{background:#e8e6dd}
+.rail{background:#f1ddbe;height:4px;position:absolute;bottom:0}
+@keyframes in{from{opacity:0;translate:0 9px}}
+.designer{display:grid;grid-template-columns:1fr clamp(345px,28vw,490px);grid-template-rows:74px 1fr;height:100%;background:white}
+.designer header{height:74px;grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 28px}
+.tool,.controls button,.cameras button,.cameras select,.handle{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 13px;font-size:14px}
+.tool:hover,.controls button:hover,.cameras button:hover{background:#ebeae6;border-radius:6px}
+.viewport{position:relative;overflow:hidden;min-width:0;min-height:0;background:#edeae6}
+.preparing,.toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:7px;background:#fff;color:#333;white-space:nowrap;pointer-events:none}
+.controls,.cameras{position:absolute;left:22px;display:flex;align-items:center;gap:4px}
+.controls{top:22px}.cameras{bottom:22px}
+.controls button,.cameras button,.cameras select{height:44px;background:#fffffff0;border:none;border-radius:6px;cursor:pointer}
+.controls button[aria-pressed=true]{color:white;background:#2b2a27}
+.designer aside{display:flex;flex-direction:column;padding:34px 26px;overflow:auto}
+.designer .filters{gap:20px;padding:30px 0;flex:none}
+.designer .filters button{font-size:15px}
+.grip{display:none}
+.swatches{display:grid;gap:13px;grid-template-columns:repeat(2,1fr);padding:4px}
+.swatches button,.materialChoices button{border-radius:3px;aspect-ratio:1.44;background-size:cover;display:flex;justify-content:flex-end;align-items:flex-end;padding:8px}
+.swatches button[aria-pressed=true]{outline:2px solid;outline-offset:3px}
+.swatches svg{border-radius:50%;background:white;padding:3px;width:24px;height:24px}
+.choices h4{font-size:21px;margin:20px 0 8px}
+.choices p{font-size:14px;color:var(--muted)}
+.choices{margin-bottom:25px;animation:in .28s}.swatches button{transition:filter .25s}.swatches button:hover{filter:brightness(1.08)}
+.designer .action{margin-top:auto;width:100%;gap:7px}
+.handle{width:100%;justify-content:flex-start;padding:13px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
+.handle[aria-pressed=true]{border-color:#252523}
+.handle i{width:52px;height:32px;background:center/cover url(../public/oak.webp);display:grid;place-items:center}
+.handle:not(:first-child) i:after{content:"";width:26px;height:3px;background:black;box-shadow:2px 2px 4px #0008}
+.handle:last-child i:after{background:#f2cd87}
+.flat{width:100%;height:100%;display:grid;place-items:center;perspective:1200px;background:#e8e2d9}
+.flat>div{width:80%;aspect-ratio:2;display:grid;grid-template-columns:repeat(8,1fr);transform-style:preserve-3d;transition:transform .35s}
+.flat span,.flat>div div{border:1px solid #211c1866;background-size:cover;text-align:center;transition:transform .5s;transform-origin:left}
+.flat>div div{grid-column:1/-1}.flat small{position:absolute;bottom:5px;right:8px}
+@media(max-width:850px){
+.designer{grid-template-columns:1fr;grid-template-rows:59px 1fr auto}
+.designer header{padding:0 15px;height:59px}.tool span,.controls span{display:none}
+.controls,.cameras{left:12px}.controls{top:12px}.cameras{bottom:12px}
+.controls button,.cameras button,.cameras select{height:44px;padding:0 11px}
+.designer aside{padding:0 18px max(14px,env(safe-area-inset-bottom));max-height:46dvh;border-radius:18px 18px 0 0}
+.designer aside .between,.choices p{display:none}
+.designer .filters{padding:0 0 12px}
+.designer .filters button{font-size:14px}
+.choices h4{font-size:15px;margin:11px 0 0}
+.choices{margin-bottom:14px}
+.swatches{grid-template-columns:repeat(4,1fr);gap:11px}
+.swatches button{aspect-ratio:1.26;max-height:80px;padding:4px}
+.grip{display:flex;justify-content:center;height:33px;align-items:center;flex:none}
+.designer .action{height:51px;font-size:15px;position:sticky;bottom:0}
+.folded .choices{display:none}.folded .grip{transform:rotate(180deg)}
+.handle{padding:5px 10px}
+.storyText{display:grid;gap:18px;padding-top:110px;padding-bottom:28px}.assemblyCopy p{margin-top:8px;font-size:14px;max-width:92%;min-height:3.2em}.storyText button{font-size:15px;padding:0 18px;height:54px;gap:15px}
+.storyText h2{font-size:9vw}
+}
+@media(max-height:545px) and (orientation:landscape){
+.designer{grid-template-columns:1fr 290px;grid-template-rows:56px 1fr}
+.designer aside{max-height:100%;padding:15px}
+.grip{display:none}
+.designer .filters{gap:12px}
+.designer .filters button{font-size:13px}
+.designer .action{padding:0 10px}
+}

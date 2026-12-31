@@ -1,5 +1,5 @@
-:HL["/forma-studio/_next/static/css/068e08e003c3af9e.css","style"]
+:HL["/forma-studio/_next/static/css/e240142b225cda1d.css","style"]
 :HL["./manrope.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"pVjHM9vgyToGjAqDuBj_u","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DBGK3mPLtVA0AHPOZ-Crh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
